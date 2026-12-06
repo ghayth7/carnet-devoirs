@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carnet de devoirs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="carte">
+        <h1>📚 Mon carnet de devoirs</h1>
+
+        <form action="/ajouter" method="post">
+            <input type="text" name="matiere" placeholder="Matière" required>
+            <input type="text" name="titre" placeholder="Devoir à faire" required>
+            <input type="date" name="date_limite">
+            <button type="submit">Ajouter</button>
+        </form>
+
+        <table>
+            <tr>
+                <th>Matière</th>
+                <th>Devoir</th>
+                <th>Date limite</th>
+                <th>Actions</th>
+            </tr>
+            {% for d in devoirs %}
+            <tr class="{{ 'termine' if d['fait'] == 1 else '' }}">
+                <td>{{ d['matiere'] }}</td>
+                <td>{{ d['titre'] }}</td>
+                <td>{{ d['date_limite'] }}</td>
+                <td>
+                    {% if d['fait'] == 0 %}
+                    <a class="lien vert" href="/fait/{{ d['id'] }}">Fait</a>
+                    {% endif %}
+                    <a class="lien rouge" href="/supprimer/{{ d['id'] }}">Supprimer</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% if devoirs|length == 0 %}
+        <p class="vide">Aucun devoir pour le moment.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
